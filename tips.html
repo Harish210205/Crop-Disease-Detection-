@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Error {{ code }}{% endblock %}
+{% block content %}
+<div style="min-height:70vh;display:flex;align-items:center;justify-content:center;padding:60px 24px">
+  <div style="text-align:center;max-width:480px">
+    <div style="font-family:'Cormorant Garamond',serif;font-size:6rem;color:var(--forest);line-height:1;margin-bottom:16px">{{ code }}</div>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;margin-bottom:12px">{{ msg }}</h2>
+    <p style="color:var(--text-dim);margin-bottom:32px">The page you are looking for doesn't exist or an error occurred.</p>
+    <div style="display:flex;gap:12px;justify-content:center">
+      <a href="{{ url_for('home') }}" class="btn btn-primary">← Back to Home</a>
+      <a href="{{ url_for('predict') }}" class="btn btn-outline">Try AI Diagnosis</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

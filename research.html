@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<div class="page-wrap">
+  <div class="container">
+    <div class="page-topbar">
+      <div>
+        <div class="page-tag"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>About LeafSense Pro</div>
+        <h1 class="page-title">Mission, Methodology &amp; Team</h1>
+      </div>
+    </div>
+
+    <!-- Mission Banner -->
+    <div class="about-masthead">
+      <div class="abt-left">
+        <h2>Precision Agriculture<br><em>for Everyone</em></h2>
+        <p>LeafSense Pro democratizes access to expert-level plant pathology diagnostics. We believe every farmer — regardless of resources or geography — deserves the same diagnostic precision as a research laboratory, delivered instantly on any device.</p>
+        <br>
+        <p>Plant diseases account for <strong>20–40% of annual crop losses</strong> worldwide — over $220 billion in economic damage annually. Early and accurate detection is the single most cost-effective intervention available to growers today. We are closing the gap between laboratory science and field practice.</p>
+        <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap">
+          <a href="{{ url_for('predict') }}" class="btn btn-primary">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            Try the Platform
+          </a>
+          <a href="{{ url_for('research') }}" class="btn btn-outline">View Research</a>
+        </div>
+      </div>
+      <div class="abt-right">
+        <div class="abt-stat-list">
+          <div class="abt-stat">
+            <div class="abt-stat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div><h4>Sub-2s Inference</h4><p>MobileNetV2 delivers full diagnosis in under 2 seconds on CPU, &lt;0.3s on GPU.</p></div>
+          </div>
+          <div class="abt-stat">
+            <div class="abt-stat-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div><h4>Secure &amp; Private</h4><p>PBKDF2-SHA256 password hashing. Internet Identity blockchain auth. No data sold.</p></div>
+          </div>
+          <div class="abt-stat">
+            <div class="abt-stat-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+            <div><h4>95.8% Accuracy</h4><p>Validated on held-out PlantVillage test set. F1-score 94.0% across 38 classes.</p></div>
+          </div>
+          <div class="abt-stat">
+            <div class="abt-stat-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg></div>
+            <div><h4>Open Science</h4><p>Built on open-source PlantVillage dataset and open-source TensorFlow/Keras stack.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-grid">
+      <!-- Team -->
+      <div class="a-card">
+        <h3><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>Research Team</h3>
+        <div class="team-grid">
+          <div class="team-card">
+            <div class="team-ava green">👩‍🔬</div>
+            <h4>Dr. Priya Sharma</h4>
+            <p>Lead ML Researcher</p>
+            <span class="team-tag">MobileNetV2 · Transfer Learning</span>
+          </div>
+          <div class="team-card">
+            <div class="team-ava blue">👨‍💻</div>
+            <h4>Rohan Mehta</h4>
+            <p>Platform Engineer</p>
+            <span class="team-tag">Flask · SQLite · DevOps</span>
+          </div>
+          <div class="team-card">
+            <div class="team-ava amber">👩‍🌾</div>
+            <h4>Dr. Lakshmi Iyer</h4>
+            <p>Agronomist Advisor</p>
+            <span class="team-tag">Plant Pathology · IPM</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tech Stack -->
+      <div class="a-card">
+        <h3><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Technology Stack</h3>
+        <div class="tech-section">
+          <div class="tech-section-label">Backend &amp; AI</div>
+          <div class="tech-chips">
+            <span class="t-chip">Python 3.10</span><span class="t-chip">Flask 3.x</span>
+            <span class="t-chip">TensorFlow 2.x</span><span class="t-chip">Keras</span>
+            <span class="t-chip">MobileNetV2</span><span class="t-chip">OpenCV</span>
+            <span class="t-chip">NumPy</span><span class="t-chip">Pillow</span>
+          </div>
+        </div>
+        <div class="tech-section">
+          <div class="tech-section-label">Data &amp; Storage</div>
+          <div class="tech-chips">
+            <span class="t-chip">SQLite</span><span class="t-chip">SQLAlchemy</span>
+            <span class="t-chip">Flask-SQLAlchemy</span><span class="t-chip">Pandas</span>
+            <span class="t-chip">Matplotlib</span><span class="t-chip">Scikit-learn</span>
+          </div>
+        </div>
+        <div class="tech-section">
+          <div class="tech-section-label">Authentication</div>
+          <div class="tech-chips">
+            <span class="t-chip">PBKDF2-SHA256</span><span class="t-chip">Internet Identity</span>
+            <span class="t-chip">Dfinity IC</span><span class="t-chip">Flask Sessions</span>
+          </div>
+        </div>
+        <div class="tech-section">
+          <div class="tech-section-label">Dataset</div>
+          <div class="tech-chips">
+            <span class="t-chip">PlantVillage</span><span class="t-chip">54,305 images</span>
+            <span class="t-chip">38 classes</span><span class="t-chip">14 species</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Model Architecture -->
+      <div class="a-card full">
+        <h3><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>Model Architecture</h3>
+        <div class="arch-diagram">
+          {% set arch = [
+            ("Input Layer","224×224×3 RGB","Input",""),
+            ("MobileNetV2 Base","Pretrained on ImageNet · 155 layers · Frozen in Phase 1","Transfer",""),
+            ("GlobalAveragePooling2D","Spatial feature aggregation","Pool",""),
+            ("BatchNormalization","Training stabilization","Norm",""),
+            ("Dense (256, ReLU)","Feature learning","Dense",""),
+            ("Dropout (0.45)","Overfitting prevention","Reg",""),
+            ("Dense (128, ReLU)","Feature compression","Dense",""),
+            ("Dropout (0.30)","Overfitting prevention","Reg",""),
+            ("Dense (N, Softmax)","Output — N disease classes","Output",""),
+          ] %}
+          {% for name, desc, kind, extra in arch %}
+          <div class="arch-layer arch-{{ kind|lower }}">
+            <div class="arch-layer-kind">{{ kind }}</div>
+            <div class="arch-layer-name">{{ name }}</div>
+            <div class="arch-layer-desc">{{ desc }}</div>
+          </div>
+          {% if not loop.last %}
+          <div class="arch-arrow">▼</div>
+          {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

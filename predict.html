@@ -1,0 +1,40 @@
+/* LeafSense Pro — Main JavaScript */
+
+// ── Toast Notification ──────────────────────────────
+(function() {
+  const el = document.createElement("div");
+  el.className = "toast-notification";
+  el.innerHTML = `<svg viewBox="0 0 24 24" id="toastIcon"></svg><span id="toastMsg"></span>`;
+  document.body.appendChild(el);
+  let _t;
+
+  window.showToast = function(msg, type = "ok") {
+    const icons = {
+      ok:    `<path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>`,
+      warn:  `<path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>`,
+      error: `<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>`,
+    };
+    document.getElementById("toastIcon").innerHTML = icons[type] || icons.ok;
+    document.getElementById("toastMsg").textContent = msg;
+    el.className = `toast-notification ${type} show`;
+    clearTimeout(_t);
+    _t = setTimeout(() => el.classList.remove("show"), 3500);
+  };
+})();
+
+// ── Nav Toggle (mobile) ─────────────────────────────
+document.getElementById("navToggle")?.addEventListener("click", function() {
+  const links = document.getElementById("navLinks");
+  links.classList.toggle("open");
+});
+
+// ── Auto-dismiss flash messages ─────────────────────
+setTimeout(() => {
+  document.querySelectorAll(".flash").forEach(f => f.remove());
+}, 5000);
+
+// ── Navbar scroll effect ────────────────────────────
+window.addEventListener("scroll", () => {
+  const nav = document.getElementById("navbar");
+  if (nav) nav.classList.toggle("scrolled", window.scrollY > 20);
+});
